@@ -1,0 +1,704 @@
+
+:root {
+  --noche: #131446;
+  --indigo: #252455;
+  --uva: #4c3568;
+  --violeta: #522860;
+  --celeste: #8dc8f2;
+  --hielo: #c7e5ff;
+}
+body {margin:0; background:#090922; color:#f2edff}
+#cielo {
+  position:fixed; inset:0; overflow:hidden; pointer-events:none;
+  background:radial-gradient(ellipse at 85% 105%, var(--uva),transparent 53%),
+    radial-gradient(ellipse at 0 10%, var(--indigo),transparent 60%),
+    linear-gradient(#090922,var(--noche) 68%,#755e98);
+}
+.luna {
+  position:absolute; top:14%; left:65%; width:58px; height:58px;
+  border-radius:50%; box-shadow:-10px 8px 0 0 #fff7ed;
+  filter:drop-shadow(0 0 13px var(--celeste)); transform:rotate(-18deg);
+}
+.estrella {
+  position:absolute; border-radius:50%; background:var(--hielo);
+  box-shadow:0 0 6px var(--celeste);
+  animation:flotar 6s ease-in-out infinite alternate;
+}
+.grande {background:white; box-shadow:0 0 9px 2px var(--celeste)}
+.grande::after,.grande::before {
+  content:""; position:absolute; inset:-5px 1px;
+  background:linear-gradient(transparent,white,transparent);
+}
+.grande::after {transform:rotate(90deg)}
+@keyframes flotar {
+  from {opacity:.24}
+  to {opacity:1; transform:translate(7px,-13px)}
+}
+
+.fugaz {
+    position: absolute;
+    height: 2px;
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to right,
+        var(--color),
+        transparent
+    );
+
+    filter: drop-shadow(0 0 4px var(--color));
+
+    transform-origin: left center;
+    opacity: 0;
+
+    animation: estrellaFugaz
+        var(--duracion)
+        linear
+        forwards;
+}
+
+
+.fugaz::before {
+    content: "";
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    left: 0;
+    top: -1px;
+
+    border-radius: 50%;
+    background: white;
+
+    box-shadow: 0 0 8px var(--color);
+}
+
+
+@keyframes estrellaFugaz {
+
+    0% {
+        opacity: 0;
+        transform: rotate(var(--angulo))
+                   translateX(0);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(var(--angulo))
+                   translateX(var(--distancia));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fugaz {
+        display: none;
+    }
+}
+
+
+
+main {
+  position:relative; display:grid; place-items:center; text-align:center;
+  box-sizing:border-box; min-height:100vh; min-height:100svh;
+  padding:calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+}
+h1 {font:normal clamp(34px,10vw,68px)/1.14 Georgia,serif; margin:0; letter-spacing:-.035em}
+em {color:var(--hielo)}
+p {font:11px/1.8 system-ui; text-transform:uppercase; letter-spacing:.23em; margin:24px 0 42px}
+button {
+  font:16px Georgia,serif; color:white; background:#ffffff0d;
+  border:1px solid #c7e5ff85; padding:15px 34px; border-radius:50px;
+  cursor:pointer; box-shadow:0 0 26px #8dc8f21a;
+}
+button:active {background:#ffffff30}
+@media(max-height:560px){.luna{left:85%;top:6%;scale:.6}}
+@media(prefers-reduced-motion:reduce){
+  .estrella,.fugaz {animation:none}
+  #cielo::before {transition:none}
+}
+
+.nebulosa {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+
+
+.nebulosa-1 {
+    width: 90vw;
+    height: 55vh;
+
+    top: -10%;
+    left: -35%;
+
+    background: radial-gradient(
+        ellipse,
+        #7952bd 0%,
+        transparent 70%
+    );
+
+    animation: movimiento1 25s ease-in-out infinite alternate;
+}
+
+
+
+.nebulosa-2 {
+    width: 100vw;
+    height: 60vh;
+
+    bottom: -15%;
+    right: -40%;
+
+    background: radial-gradient(
+        ellipse,
+        #679edb 0%,
+        transparent 70%
+    );
+
+    animation: movimiento2 32s ease-in-out infinite alternate;
+}
+
+
+
+.nebulosa-3 {
+    width: 80vw;
+    height: 50vh;
+
+    top: 15%;
+    right: -45%;
+
+    background: radial-gradient(
+        ellipse,
+        #934bb5 0%,
+        transparent 70%
+    );
+
+    opacity: 0.25;
+
+    animation: movimiento3 28s ease-in-out infinite alternate;
+}
+
+@keyframes movimiento1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(15vw, 8vh) scale(1.3);
+    }
+}
+
+@keyframes movimiento2 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-20vw, -10vh) scale(1.2);
+    }
+}
+
+@keyframes movimiento3 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-12vw, 15vh) scale(1.4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nebulosa {
+        animation: none;
+    }
+}
+
+.particula {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 100;
+
+    background: var(--color);
+
+    box-shadow:
+        0 0 4px var(--color),
+        0 0 8px var(--color);
+
+    animation: polvoEstelar
+        var(--duracion)
+        ease-out
+        forwards;
+}
+
+
+
+.particula.destello {
+    border-radius: 0;
+
+    clip-path: polygon(
+        50% 0%,
+        60% 40%,
+        100% 50%,
+        60% 60%,
+        50% 100%,
+        40% 60%,
+        0% 50%,
+        40% 40%
+    );
+
+    box-shadow: none;
+}
+
+
+
+@keyframes polvoEstelar {
+
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%)
+                   scale(1);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            translate(var(--x), var(--y))
+            scale(0.15);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .particula {
+        display: none;
+    }
+}
+
+
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    touch-action: pinch-zoom;
+}
+
+.luna,
+.nebulosa,
+.estrella {
+    translate: var(--px, 0px) var(--py, 0px);
+    transition: none;
+}
+
+.regresando .luna,
+.regresando .nebulosa,
+.regresando .estrella {
+    transition: translate 0.8s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .luna,
+    .nebulosa,
+    .estrella {
+        translate: none;
+        transition: none;
+    }
+}
+
+
+.linea-1, .linea-2 {
+    display: inline-block;
+}
+
+@keyframes entradaCinematica {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes entradaLuna {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.intro .luna {
+    animation: entradaLuna 2s ease-out 0.5s both;
+}
+
+.intro .linea-1 {
+    animation: entradaCinematica 1.5s ease-out 1.2s both;
+}
+
+.intro .linea-2 {
+    animation: entradaCinematica 1.5s ease-out 2s both;
+}
+
+.intro #bienvenida p {
+    animation: entradaCinematica 1.5s ease-out 3s both;
+}
+
+.intro #btnComenzar {
+    animation: entradaCinematica 1.2s ease-out 3.8s both;
+}
+
+
+
+@keyframes respirar {
+
+    0%, 100% {
+        box-shadow:
+            0 0 10px #8dc8f215,
+            0 0 20px #a38bd910;
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px #8dc8f245,
+            0 0 35px #a38bd930;
+    }
+}
+
+#btnComenzar.iluminado {
+    animation: respirar 4s ease-in-out infinite;
+}
+
+#btnComenzar:disabled {
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro .luna,
+    .intro .linea-1,
+    .intro .linea-2,
+    .intro #bienvenida p,
+    .intro #btnComenzar,
+    #btnComenzar.iluminado {
+        animation: none;
+    }
+}
+
+
+#universo, #firmamento {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+}
+#universo {
+  background: radial-gradient(ellipse at 13% 42%, #43276655, transparent 48%),
+              radial-gradient(ellipse at 85% 24%, #28387155, transparent 45%),
+              linear-gradient(#040513, #0d1028 48%, #050615);
+  transform: scale(1.02);
+  transition: transform 2s ease-in-out;
+}
+#firmamento i {
+  position:absolute; border-radius:50%; background:#dbedff;
+  box-shadow:0 0 5px #a49cf9;
+}
+#sistema {
+  position:absolute; left:50%; top:37%;
+  width:min(98vw,72svh,760px); aspect-ratio:1;
+  transform:translate(-50%,-50%) translateY(14%) rotate(-23deg) scale(.92);
+  transition:transform 1.95s ease-in-out;
+}
+#sol, .orbita, .planeta {
+  position:absolute; left:50%; top:50%; border-radius:50%;
+  transform:translate(-50%,-50%); aspect-ratio:1;
+}
+#sol {
+  width:9%; z-index:1;
+  background:radial-gradient(circle at 43% 40%, white 8%, #fff6cc 49%, #ffcb86 78%, #ff9d61);
+  box-shadow:0 0 8px #fff4cb,0 0 24px 6px #ffaa6999,0 0 65px 25px #ff965655;
+}
+#sol::before {
+  content:""; position:absolute; inset:48% -290%;
+  background:linear-gradient(90deg,transparent,#fff5cfa6,transparent);
+  transform:rotate(20deg);
+}
+.orbita {aspect-ratio:2.05; border:1px solid #d6d8ff26; box-sizing:border-box}
+.planeta {
+  background:radial-gradient(circle at var(--luz),#fff6e1,var(--tono) 28%,#101127 77%);
+  box-shadow:inset 0 0 2px #eedaff7a,0 0 14px #ada3ff22;
+}
+.anillos::before,.anillos::after {
+  content:""; position:absolute; inset:32% -42%; border-radius:50%;
+  border:2px solid #f4dece99; transform:rotate(9deg);
+}
+.anillos::before {clip-path:polygon(0 0,23% 0,23% 100%,77% 100%,77% 0,100% 0,100% 100%,0 100%)}
+.anillos::after {clip-path:inset(50% 0 0)}
+#destino {
+  position:absolute; width:100%; top:62%; opacity:0;
+  transform:translateY(12px); transition:opacity .45s, transform .45s;
+}
+#destino h2 {font:normal clamp(23px,7.2vw,46px)/1.16 Georgia,serif; letter-spacing:-.03em; margin:0}
+#destino p {margin:18px 0 25px}
+#volver {font-size:14px; padding:14px 24px}
+#bienvenida h1,#bienvenida p,#btnComenzar {transition:opacity .65s 2s}
+
+#cielo {
+  --borde: linear-gradient(to bottom, black 70%, rgba(0,0,0,.86) 77%,
+             rgba(0,0,0,.5) 85%, rgba(0,0,0,.12) 93%, transparent 100%);
+  -webkit-mask: var(--borde) 0% 0% / 100% 144% no-repeat;
+  mask: var(--borde) 0% 0% / 100% 144% no-repeat;
+  transition: transform 1.45s ease-in-out .42s, opacity 1.65s ease-out .42s,
+              -webkit-mask-position .5s ease-out 1.88s, mask-position .5s ease-out 1.88s;
+}
+.viaje #bienvenida h1,.viaje #bienvenida p {opacity:0; transition:opacity .6s}
+.viaje #btnComenzar {opacity:0; transition:opacity .6s .18s}
+.viaje #cielo {
+  -webkit-mask-position:0% 100%;
+  mask-position:0% 100%;
+  transform:translateY(-105%); opacity:0;
+  transition:transform 1.86s cubic-bezier(.62,0,.23,1) 1.14s, opacity 1.94s ease-in-out .78s,
+             -webkit-mask-position .35s ease-in-out .78s, mask-position .35s ease-in-out .78s;
+}
+.viaje #sistema {
+  transform:translate(-50%,-50%) translateY(0%) rotate(-23deg) scale(1);
+  transition:transform 2.65s cubic-bezier(.25,.55,.32,1) .88s;
+}
+.viaje #universo {transform:none; transition:transform 2.4s ease-out .78s}
+.viaje #destino {opacity:1; transform:none; transition:opacity 1s 3.6s,transform 1s 3.6s}
+.en-orbita #cielo * {animation-play-state:paused}
+@media (orientation:landscape) and (max-height:650px) {
+  #sistema {left:26%;top:50%;width:47vw}
+  #destino {width:50%;right:0;top:50%;translate:0 -50%}
+  #destino h2 {font-size:4vw}
+  #destino p {margin:12px 0}
+}
+@media (prefers-reduced-motion:reduce) {
+  #cielo,#universo,#sistema,#destino,#bienvenida * {transition:none!important}
+}
+
+
+main {pointer-events:none}
+main section:not([inert]) button {pointer-events:auto}
+#camara,#paisaje,#universo::before {position:absolute; inset:0}
+#camara {transition:transform 1.45s ease .22s, opacity 1s .45s}
+#universo:not([inert]) #sistema {pointer-events:auto}
+.orbita {pointer-events:none}
+#sistema button {padding:0;border:0;appearance:none;overflow:visible}
+#sistema button:focus-visible {outline:2px solid white; outline-offset:5px}
+#sol:disabled {cursor:default;opacity:1}
+#sol:enabled {animation:latido 2.6s ease-in-out infinite alternate}
+@keyframes latido {to{filter:brightness(1.25) drop-shadow(0 0 12px #ffd382)}}
+.planeta.visitado {box-shadow:0 0 0 1px #fff9,0 0 12px 4px var(--tono)}
+.leyendo #camara {transform:scale(3.2); opacity:0;transition:transform 1.65s ease-in .25s,opacity .96s .48s}
+.leyendo #destino {opacity:0; transition:opacity .42s}
+.en-orbita:not(.leyendo) #destino {transition:opacity .7s 1s}
+#universo::before {
+  content:"";opacity:0;
+  background:radial-gradient(ellipse at 48% 93%,var(--aurora),var(--sombra) 27%,transparent 69%),
+             radial-gradient(ellipse at 95% 20%,var(--sombra),transparent 60%),#060919;
+  transition:opacity 1.3s;
+}
+.leyendo #universo::before {opacity:.88}
+#paisaje {transform:translateY(49%);opacity:0;transition:transform 1.2s ease-in,opacity .85s .3s}
+.leyendo #paisaje {opacity:1;transform:none;transition:transform 1.7s cubic-bezier(.2,.7,.2,1) .47s, opacity .9s .56s}
+.superficie {
+  position:absolute; width:max(164vw,118vh);aspect-ratio:1; left:43%;top:72%;
+  transform:translateX(-50%);border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 53% -4%,var(--aurora),transparent 15%),
+     radial-gradient(ellipse at 50% -7%,var(--sombra) 1%,#090d26 26%,#030416 45%);
+  box-shadow:0 -2px 3px white,0 -5px 12px var(--aurora),0 -16px 55px var(--sombra),inset 0 8px 20px var(--aurora);
+}
+.superficie::after {
+  content:"";position:absolute;inset:0;opacity:.36;
+  background:repeating-radial-gradient(ellipse 88% 21% at 65% -8%,transparent 0 3%,#ffffff1c 4%,#01021855 5%,transparent 7%);
+  transform:rotate(-8deg);
+}
+.satelite {
+  position:absolute;left:74%;top:14%;width:clamp(23px,7vw,52px);aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(circle at 80% 16%,#070920 34%,var(--sombra) 63%,var(--aurora) 77%);
+  box-shadow:-3px 3px 16px var(--sombra);
+}
+.aro {display:none;position:absolute;top:68%;width:170%;left:-32%;height:14%;border-radius:50%;transform:rotate(-15deg);
+  border:4px solid #ffe7c994;box-shadow:0 0 0 2px #ffe7c944,0 0 0 10px #ffe7c91a}
+.saturno .aro {display:block}
+.solar .superficie {background:linear-gradient(var(--aurora),#ef7f51 12%,#982422 30%)}
+#lectura {
+  position:fixed;inset:0 0 30%;display:grid;place-items:center;padding: max(18px,env(safe-area-inset-top)) 7vw 0;
+  opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;
+}
+.leyendo #lectura {opacity:1;transform:none;transition:opacity .92s 1.23s,transform .92s 1.23s}
+#lectura h2 {font:italic clamp(32px,9vw,56px)/1.12 Georgia,serif;letter-spacing:-.03em;color:var(--aurora);margin:0}
+#lectura p {max-width:32ch;text-transform:none;letter-spacing:0;font:clamp(17px,4.8vw,23px)/1.52 Georgia,serif;margin:22px auto 28px;text-wrap:balance}
+#lectura>div {text-shadow:0 2px 12px #07071e}
+#regresar {background:#0b0b255e;font-size:15px}
+@media(max-height:580px) {
+  #lectura {inset:0 0 18%;padding:8px 5%}
+  #lectura h2 {font-size:28px}
+  #lectura p {font-size:16px;max-width:52ch;margin:12px auto}
+  .superficie {top:83%}
+  .satelite {left:87%;top:9%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #camara,#paisaje,#lectura,#universo::before {transition:none!important}
+  #sol:enabled {animation:none}
+}
+
+
+body.leyendo {touch-action:pan-y pinch-zoom}
+#lectura {display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain;
+  padding: max(20px,env(safe-area-inset-top)) 6vw 14px; box-sizing:border-box}
+#lectura:not([inert]) {pointer-events:auto; touch-action:pan-y pinch-zoom}
+#lectura>div {flex:none; width:100%; margin:auto}
+#lectura h2 {font-size:clamp(27px,min(8vw,5.1svh),50px);text-wrap:balance}
+#lectura p {font-size:clamp(17px,min(4.65vw,2.65svh),22px);line-height:1.46;
+  max-width:36ch; margin:clamp(12px,2.6svh,26px) auto; text-wrap:pretty}
+#anterior {padding:0;width:46px;height:46px;margin-right:6px;vertical-align:middle}
+#regresar {vertical-align:middle;padding:13px 18px}
+@media(max-height:620px) {
+  #lectura {bottom:15%;padding:12px 5vw}
+  #lectura p {font-size:16px;line-height:1.38;max-width:52ch;margin:12px auto}
+}
+
+
+#final:not([hidden]) {
+ position:fixed;inset:0;z-index:110;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 60%,#493267fa,#090924ec);
+ padding:calc(54px + env(safe-area-inset-top)) 4vw calc(15px + env(safe-area-inset-bottom));
+ grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+ animation:revelar .65s ease both;
+}
+#cerrar {position:absolute;top:calc(5px + env(safe-area-inset-top));right:4vw;width:44px;height:44px;padding:0;font-size:24px}
+#sobre {
+ width:min(72vw,360px,66svh);aspect-ratio:1.62;position:relative;padding:0;
+ border:0;border-radius:7px;background:#756297;box-shadow:0 24px 70px #03031777,0 0 65px #beaff62b;
+ perspective:850px;transition:opacity .32s .88s;
+}
+#sobre span {position:absolute}
+.papelito {inset:5% 5% 0;background:#fff5e8;color:#513d63;font:italic clamp(18px,5vw,26px) Georgia; padding-top:8%;border-radius:4px;transition:transform .6s .42s}
+.frente,.solapa {inset:0;border-radius:7px}
+.frente {background:linear-gradient(145deg,#9f8bbe,#d6c9ea);clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%)}
+.frente:after {content:"";position:absolute;inset:0;background:linear-gradient(20deg,#cfc2e6,#a28bbb);clip-path:polygon(0 100%,50% 51%,100% 100%)}
+.solapa {background:linear-gradient(#e6dbf4,#b09ccf);clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform .6s;backface-visibility:hidden}
+.sello {left:50%;top:55%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 30% 20%,#926ba4,#493056);border:3px double #e9c59a;color:#ffdfac;font-size:28px;width:48px;height:48px;line-height:48px;box-shadow:0 4px 8px #27103855;transition:opacity .22s}
+.abrir {left:0;right:0;top:119%;font:italic 17px Georgia;color:#f5e8ff}
+#sobre.abierto,.abierto .sello,.abierto .abrir {opacity:0}
+.abierto .solapa {transform:rotateX(179deg)}
+.abierto .papelito {transform:translateY(-42%)}
+@keyframes revelar {from{opacity:0}to{opacity:1}}
+@keyframes desplegar {from{opacity:0;transform:translateY(8%) scale(.93)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#final:not([hidden]),#final * {animation:none!important;transition:none!important}}
+
+
+#madrugada {
+  position:absolute; inset:0; overflow:hidden; opacity:0; pointer-events:none;
+  background:radial-gradient(ellipse 84% 23% at 57% 89%,#ffc49a 0%,#da849369 47%,transparent 98%),
+    radial-gradient(ellipse 65% 62% at 9% 10%,#57468870,transparent),
+    linear-gradient(#090c27,#1b1a42 45%,#423265 69%,#ae6381 87%,#15142c);
+  transition:opacity 1.45s ease .67s;
+}
+.noche #madrugada {opacity:1}
+#madrugada::before {content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.6s;
+  background:radial-gradient(ellipse at 50% 78%,#ffad872e,transparent 64%)}
+.intimo #madrugada::before {opacity:1}
+#luceros,#valle {position:absolute;inset:0 0 17%}
+#luceros {mask-image:linear-gradient(black 15%,#0004 39%,#0003 68%,black)}
+#luceros i,#valle i {position:absolute;border-radius:50%;background:#f5f1ff;box-shadow:0 0 5px #a7ceff}
+#luceros i:nth-child(5n) {animation:titilar 3s ease-in-out infinite alternate}
+#luceros i:nth-child(17n)::before {content:"✦";position:absolute;translate:-43% -44%;color:#fff6dc;font-size:11px}
+@keyframes titilar {to{opacity:.13}}
+.creciente {position:absolute;left:64%;top:11%;width:clamp(36px,6svh,68px);aspect-ratio:1;
+  border-radius:50%;box-shadow:-9px 7px #fff6dd;transform:rotate(-22deg);
+  filter:drop-shadow(0 0 13px #ffe2cd99)}
+.creciente::after {content:"✧";position:absolute;right:-6px;bottom:0;color:#fff2d4;font-size:17px}
+.sierra {position:absolute;inset:auto -1% 0;height:22%;transform:translateY(30%);transition:transform 2s ease-out .55s}
+.noche .sierra {transform:none}
+.lejos {background:linear-gradient(#584269,#2b2245);clip-path:polygon(0 3%,8% 15%,12% 14%,17% 24%,22% 20%,30% 37%,37% 28%,41% 32%,46% 25%,52% 38%,58% 43%,62% 37%,66% 39%,73% 25%,77% 27%,87% 4%,91% 11%,100% 0,100% 100%,0 100%)}
+.cerca {height:17%;background:linear-gradient(#282045,#14132d);clip-path:polygon(0 3%,12% 24%,19% 20%,29% 43%,36% 38%,44% 55%,53% 49%,58% 52%,67% 37%,71% 40%,80% 23%,89% 28%,100% 0,100% 100%,0 100%)}
+#valle {inset:92% 3% 2%;transform:rotate(-2deg)}
+#valle i {background:#ffddac;box-shadow:0 0 4px 1px #ffae6255}
+.loma {height:11%;background:#090c21;clip-path:polygon(0 0,9% 21%,26% 34%,34% 49%,49% 88%,66% 65%,74% 59%,91% 17%,100% 8%,100% 100%,0 100%)}
+#carta {position:relative;width:min(100%,590px);height:100%;box-sizing:border-box;
+  overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+  text-align:center;animation:desplegar .85s ease both}
+#carta:not([hidden]) {display:flex;flex-direction:column;justify-content:flex-start}
+#versos {margin:auto 0 0;padding:14px 4% 0;text-shadow:0 2px 12px #10122c}
+#carta h2,#carta footer {color:#ffe3c3;font:italic clamp(26px,7vw,39px)/1.2 Georgia,serif}
+#carta h2 {margin:0 0 22px}
+#carta p {font:clamp(18px,min(5.05vw,3.12svh),25px)/1.53 Georgia,serif;
+  letter-spacing:normal;text-transform:none;margin:0 auto;max-width:35ch;text-wrap:pretty;color:#fff9f5}
+#carta .especial {font:italic clamp(25px,6.7vw,35px)/1.35 Georgia,serif;color:#ffebcd;max-width:26ch}
+#carta footer {margin-top:16px}
+#carta nav {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:clamp(22px,4svh,40px) 0 auto;padding-bottom:6svh}
+#carta button {background:#15153180;border-color:#eed9ee80;padding:14px 21px}
+#carta #retroceder {width:48px;height:48px;padding:0;font-size:20px}
+@media(max-height:650px),(orientation:landscape){
+  #carta {background:#100f2bad;border-radius:24px}
+  .creciente {left:8%;top:8%}
+  #carta p {font-size:18px;line-height:1.4}
+  #carta nav {padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  #final #madrugada,#final .sierra,#final #luceros i,#madrugada::before {transition:none;animation:none}
+}
+
+
+#final.despedida:not([hidden]) {animation:despedirse 1s ease both;pointer-events:none}
+@keyframes despedirse {to{opacity:0;transform:translateY(-4%)}}
+.recuerdo #cielo,.recuerdo #universo {transition:none}
+.recuerdo #destino,.recuerdo #lectura {visibility:hidden}
+.recuerdo .luna {top:7%;left:82%;scale:.65}
+.recuerdo #bienvenida {padding-top:4svh}
+.recuerdo #bienvenida h1,.recuerdo #bienvenida p,.recuerdo #btnComenzar {
+  animation:revelar 1s ease 1.32s both;transition:none
+}
+.recuerdo #bienvenida p {margin:2.4svh 0 3.2svh}
+#corazon {
+  position:relative;width:min(70vw,36svh,340px);aspect-ratio:1.1;
+  margin:0 auto 3svh;pointer-events:none;
+  background:radial-gradient(ellipse,#bc91fa30,transparent 69%);
+}
+#corazon i {position:absolute;width:var(--tam);height:var(--tam);translate:-50% -50%;
+  animation:encender .58s ease-out var(--pausa) both}
+#corazon i::before {content:"";display:block;width:100%;height:100%;border-radius:50%;
+  background:#fff6e8;box-shadow:0 0 5px #c4e5ff,0 0 10px #bc9aff;
+  animation:centellear var(--pulso) ease-in-out infinite alternate}
+#corazon i:nth-child(3n)::before {background:#bde5ff}
+#corazon i.joya::before {clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+#corazon .joya {filter:drop-shadow(0 0 4px #fff2cc)}
+#corazon b {position:absolute;inset:0 0 10%;display:grid;place-items:center;
+  font:italic min(21vw,11svh,103px)/1 Georgia,serif;color:#fff3d9;
+  text-shadow:0 0 15px #ffd2a8aa,0 0 38px #f7caff99;
+  animation:encender 1.2s ease 1.37s both}
+@keyframes encender {from{opacity:0;transform:translateY(12px) scale(.65)}to{opacity:1;transform:none}}
+@keyframes centellear {to{opacity:.52;transform:scale(.78)}}
+@media(orientation:landscape) and (max-height:600px){
+ .recuerdo #bienvenida {display:grid;grid-template-columns:35vw 1fr;align-items:center;justify-items:center;padding:0}
+ #corazon {grid-row:1/4;width:min(30vw,60svh);margin:0}
+ .recuerdo #bienvenida h1 {font-size:min(5vw,11svh)}
+ .recuerdo .luna {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #final.despedida:not([hidden]),.recuerdo #bienvenida *,.recuerdo #corazon i::before {animation:none!important}
+}
